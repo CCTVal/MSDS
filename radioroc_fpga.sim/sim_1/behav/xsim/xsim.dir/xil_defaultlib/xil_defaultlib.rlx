@@ -1,0 +1,10 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/Users/Invitado_CCTVal/radioroc_fpga/radioroc_fpga.srcs/sources_1/imports/MSDS/tb_top_radioroc.vhd,1779824296,vhdl,,,,tb_top_radioroc,,,,,,,,
+C:/Users/Invitado_CCTVal/radioroc_fpga/radioroc_fpga.srcs/sources_1/new/UART.vhd,1779904548,vhdl,C:/Users/Invitado_CCTVal/radioroc_fpga/radioroc_fpga.srcs/sources_1/new/top_radioroc.vhd,,,ctrl_fsm;uart_rx;uart_tx,,,,,,,,
+C:/Users/Invitado_CCTVal/radioroc_fpga/radioroc_fpga.srcs/sources_1/new/photon_counter.vhd,1779287277,vhdl,C:/Users/Invitado_CCTVal/radioroc_fpga/radioroc_fpga.srcs/sources_1/new/top_radioroc.vhd,,,photon_counter,,,,,,,,
+C:/Users/Invitado_CCTVal/radioroc_fpga/radioroc_fpga.srcs/sources_1/new/spi_master.vhd,1778509639,vhdl,C:/Users/Invitado_CCTVal/radioroc_fpga/radioroc_fpga.srcs/sources_1/new/top_radioroc.vhd,,,spi_master,,,,,,,,
+C:/Users/Invitado_CCTVal/radioroc_fpga/radioroc_fpga.srcs/sources_1/new/stretcher_array.vhd,1778682180,vhdl,C:/Users/Invitado_CCTVal/radioroc_fpga/radioroc_fpga.srcs/sources_1/new/top_radioroc.vhd,,,stretcher_array,,,,,,,,
+C:/Users/Invitado_CCTVal/radioroc_fpga/radioroc_fpga.srcs/sources_1/new/top_radioroc.vhd,1779284416,vhdl,,,,top_radioroc,,,,,,,,
