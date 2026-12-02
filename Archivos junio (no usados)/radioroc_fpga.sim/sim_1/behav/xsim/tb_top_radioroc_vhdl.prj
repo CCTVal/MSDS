@@ -1,0 +1,11 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../radioroc_fpga.srcs/sources_1/new/UART.vhd" \
+"../../../../radioroc_fpga.srcs/sources_1/new/photon_counter.vhd" \
+"../../../../radioroc_fpga.srcs/sources_1/new/spi_master.vhd" \
+"../../../../radioroc_fpga.srcs/sources_1/new/stretcher_array.vhd" \
+"../../../../radioroc_fpga.srcs/sources_1/new/top_radioroc.vhd" \
+"../../../../radioroc_fpga.srcs/sources_1/imports/MSDS/tb_top_radioroc.vhd" \
+
+# Do not sort compile order
+nosort

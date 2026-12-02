@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_top_radioroc_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="tb_top_radioroc" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="62,097.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="62,187.201 ns"></ZoomEndTime>
+      <Cursor1Time time="62,345.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="267"></NameColumnWidth>
+      <ValueColumnWidth column_width="110"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="26" />
+   <wvobject fp_name="/tb_top_radioroc/clk_100mhz" type="logic">
+      <obj_property name="ElementShortName">clk_100mhz</obj_property>
+      <obj_property name="ObjectShortName">clk_100mhz</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/trig_p" type="array">
+      <obj_property name="ElementShortName">trig_p[63:0]</obj_property>
+      <obj_property name="ObjectShortName">trig_p[63:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/triggers" type="array">
+      <obj_property name="ElementShortName">triggers[63:0]</obj_property>
+      <obj_property name="ObjectShortName">triggers[63:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/coincidence_event" type="logic">
+      <obj_property name="ElementShortName">coincidence_event</obj_property>
+      <obj_property name="ObjectShortName">coincidence_event</obj_property>
+      <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/coincidence_count" type="array">
+      <obj_property name="ElementShortName">coincidence_count[31:0]</obj_property>
+      <obj_property name="ObjectShortName">coincidence_count[31:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <obj_property name="CustomSignalColor">#FF0000</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/spi_data_out" type="array">
+      <obj_property name="ElementShortName">spi_data_out[1143:0]</obj_property>
+      <obj_property name="ObjectShortName">spi_data_out[1143:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/roc_config" type="array">
+      <obj_property name="ElementShortName">roc_config[1143:0]</obj_property>
+      <obj_property name="ObjectShortName">roc_config[1143:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/photon_cnt" type="array">
+      <obj_property name="ElementShortName">photon_cnt[2047:0]</obj_property>
+      <obj_property name="ObjectShortName">photon_cnt[2047:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/intg_time_u" type="array">
+      <obj_property name="ElementShortName">intg_time_u[31:0]</obj_property>
+      <obj_property name="ObjectShortName">intg_time_u[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/intg_time_slv" type="array">
+      <obj_property name="ElementShortName">intg_time_slv[31:0]</obj_property>
+      <obj_property name="ObjectShortName">intg_time_slv[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/uart_rx_data" type="array">
+      <obj_property name="ElementShortName">uart_rx_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">uart_rx_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/uart_tx_data" type="array">
+      <obj_property name="ElementShortName">uart_tx_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">uart_tx_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/SPI_REG_BITS" type="other">
+      <obj_property name="ElementShortName">SPI_REG_BITS</obj_property>
+      <obj_property name="ObjectShortName">SPI_REG_BITS</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/clear" type="logic">
+      <obj_property name="ElementShortName">clear</obj_property>
+      <obj_property name="ObjectShortName">clear</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/intg_time" type="array">
+      <obj_property name="ElementShortName">intg_time[31:0]</obj_property>
+      <obj_property name="ObjectShortName">intg_time[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/cnt_latch" type="array">
+      <obj_property name="ElementShortName">cnt_latch[0:63][31:0]</obj_property>
+      <obj_property name="ObjectShortName">cnt_latch[0:63][31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/trig_prev" type="array">
+      <obj_property name="ElementShortName">trig_prev[63:0]</obj_property>
+      <obj_property name="ObjectShortName">trig_prev[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/trig_rise" type="array">
+      <obj_property name="ElementShortName">trig_rise[63:0]</obj_property>
+      <obj_property name="ObjectShortName">trig_rise[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/intg_cnt" type="array">
+      <obj_property name="ElementShortName">intg_cnt[31:0]</obj_property>
+      <obj_property name="ObjectShortName">intg_cnt[31:0]</obj_property>
+      <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/intg_run" type="logic">
+      <obj_property name="ElementShortName">intg_run</obj_property>
+      <obj_property name="ObjectShortName">intg_run</obj_property>
+      <obj_property name="CustomSignalColor">#A52A2A</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/done_r" type="logic">
+      <obj_property name="ElementShortName">done_r</obj_property>
+      <obj_property name="ObjectShortName">done_r</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/coinc_latch" type="array">
+      <obj_property name="ElementShortName">coinc_latch[31:0]</obj_property>
+      <obj_property name="ObjectShortName">coinc_latch[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/coinc_mask_reg" type="array">
+      <obj_property name="ElementShortName">coinc_mask_reg[63:0]</obj_property>
+      <obj_property name="ObjectShortName">coinc_mask_reg[63:0]</obj_property>
+      <obj_property name="CustomSignalColor">#FF0000</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/coinc_mask_latch" type="array">
+      <obj_property name="ElementShortName">coinc_mask_latch[63:0]</obj_property>
+      <obj_property name="ObjectShortName">coinc_mask_latch[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/N_CH" type="other">
+      <obj_property name="ElementShortName">N_CH</obj_property>
+      <obj_property name="ObjectShortName">N_CH</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top_radioroc/uut/u_cnt/CNT_WIDTH" type="other">
+      <obj_property name="ElementShortName">CNT_WIDTH</obj_property>
+      <obj_property name="ObjectShortName">CNT_WIDTH</obj_property>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,7 @@
+Time resolution is 1 ps
+Note: --- INICIANDO INYECCION CONTROLADA: DESFASE DE 40 ns ---
+Time: 1 us  Iteration: 0  Process: /tb_top_radioroc/random_trigger_proc  File: C:/Users/Invitado_CCTVal/radioroc_fpga/radioroc_fpga.srcs/sources_1/imports/MSDS/tb_top_radioroc.vhd
+Note: --- FIN INYECCION CONTROLADA: DESFASE DE 40 ns ---
+Time: 3060 ns  Iteration: 0  Process: /tb_top_radioroc/random_trigger_proc  File: C:/Users/Invitado_CCTVal/radioroc_fpga/radioroc_fpga.srcs/sources_1/imports/MSDS/tb_top_radioroc.vhd
+Note: ====== SIMULACION COMPLETADA EXITOSAMENTE ======
+Time: 5000488 ns  Iteration: 0  Process: /tb_top_radioroc/random_trigger_proc  File: C:/Users/Invitado_CCTVal/radioroc_fpga/radioroc_fpga.srcs/sources_1/imports/MSDS/tb_top_radioroc.vhd

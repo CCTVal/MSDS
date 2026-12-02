@@ -1,0 +1,22 @@
+<RCC>
+  <qresource prefix="images">
+    <file>screenshot.png</file>
+    <file>A7585D_front_gallery-600x600.jpg</file>
+    <file>down-arrow.png</file>
+    <file>Radioroc_schem.png</file>
+    <file>radioroc_splash.png</file>
+    <file>up-arrow.png</file>
+  </qresource>
+  <qresource prefix="files">
+    <file>radio_default_i2c.csv</file>
+  </qresource>
+  <qresource prefix="mcs">
+    <file>radioroc_bd3_fw7.mcs</file>
+  </qresource>
+  <qresource prefix="dll">
+    <file>FTD2XX_NET.dll</file>
+  </qresource>
+  <qresource prefix="exe">
+    <file>fw_loader.exe</file>
+  </qresource>
+</RCC>
