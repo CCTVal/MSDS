@@ -1,99 +1,46 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RADIOROC2 – Mapa de bolas BGA</title>
-<style>
-:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--bd:#cfcfcf;--card:#f4f4f4;--w:62px;--f:9px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b1d;--fg:#eee;--mut:#aaa;--bd:#444;--card:#2a2a2d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1b1b1d;--fg:#eee;--mut:#aaa;--bd:#444;--card:#2a2a2d;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;padding:12px;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}
-h1{font-size:18px;margin:0 0 8px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
-input[type=search]{padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg);min-width:160px}
-button{padding:6px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
-.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--bd);border-radius:12px;font-size:12px;cursor:pointer;background:var(--card);color:var(--fg)}
-.chip i{width:12px;height:12px;border:1px solid #0006;display:inline-block}
-.chip.on{outline:2px solid #e11}
-#wrap{overflow:auto;max-height:68vh;border:1px solid var(--bd);border-radius:6px}
-#g{display:grid;grid-template-columns:26px repeat(24,var(--w));gap:1px;width:max-content;background:var(--bd);padding:1px}
-.c,.h{height:calc(var(--w)*.42);display:flex;align-items:center;justify-content:center;font-size:var(--f);color:#000;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;user-select:none}
-.c{cursor:pointer;position:relative}
-.c:hover{filter:brightness(.88)}
-.h{background:var(--card);color:var(--fg);font-weight:600;position:sticky;top:0;z-index:2}
-.rl{background:var(--card);color:var(--fg);font-weight:600;position:sticky;left:0;z-index:1}
-.e{background:var(--bg)}
-.sep{box-shadow:-2px 0 0 #e11}
-.m{outline:3px solid #e11;outline-offset:-3px;z-index:1}
-.m::after{content:"✓";position:absolute;top:-1px;right:2px;font-size:11px;color:#e11;font-weight:900}
-.dim{opacity:.18}
-#out{width:100%;height:70px;margin-top:6px;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:6px;font:12px ui-monospace,monospace;box-sizing:border-box}
-small{color:var(--mut)}
-</style></head><body>
-<h1>RADIOROC2 – Ballout BGA completo (East + West)</h1>
-<div class="bar">
-<input id="q" type="search" placeholder="Buscar pin (ej. GND, out1&lt;5&gt;, A12)">
-<button id="mk">Marcar coincidencias</button>
-<button id="cl">Limpiar marcas</button>
-<label>Zoom <input id="z" type="range" min="40" max="110" value="62"></label>
-<span id="cnt"><small></small></span>
-</div>
-<div class="bar" id="leg"></div>
-<div id="wrap"><div id="g"></div></div>
-<textarea id="out" readonly placeholder="Pines marcados aparecerán aquí"></textarea>
-<small>Clic en una bola para marcarla/desmarcarla. La línea roja separa East (1–12) de West (13–24). Las marcas se guardan en este navegador.</small>
-<script>
-const R=[
-["A","in<53> in<55> in<57> in<59> in<61> in<63> in<62> reset_n sda clk_sm_i2c valevent_n valevent_p ck_read rstn_read o62 o63 o61 o52 o53"],
-["B","in<51> in<52> in<54> in<56> in<58> in<60> in_test rstn_probe rstn_i2c scl rstn_sc GND NC*2 o60 o56 o59 o50 o51"],
-["C","in<49> in<50> vcp_outing NC*8 GND NC*2 o58 o54 o57 o48 o49"],
-["D","in<47> in<48> vcn_outing NC*8 GND NC*6 o55 o46 o47"],
-["E","in<45> in<46> vcp_aBuffer NC x*8 x*8 o44 o45"],
-["F","in<43> in<44> vcn_aBuffer NC x VDD_PA*3 VDD*3 GND DVDD*7 x o42 o43"],
-["G","in<41> in<42> vref_thDacQ NC x VDD_PA*3 VDD*3 GND DVDD*7 x o40 o41"],
-["H","in<39> in<40> vref_thDac NC x VDD*2 NCd GND*4 GND*5 DVDD*2 x o38 o39"],
-["J","in<37> in<38> thresholdQ NC x VDD*2 NCd GND*4 GND*5 DVDD*2 x o36 o37"],
-["K","in<35> in<36> threshold2 NC x VDD*2 NCd GND*4 GND*5 DVDD*2 x o34 o35"],
-["L","in<33> in<34> threshold1 NC x VDD_PA*2 NCd GND*4 GND*5 DVDD*2 x o32 o33"],
-["M","out_aMuxLG in<32> out_aprobe NC x VDD_PA*2 NCd GND*4 GND*5 DVDD*2 x NC*2 chip_id<0> errorn_sc"],
-["N","out_aMuxHG in<30> temp NC x VDD_PA*2 NCd GND*4 GND*5 DVDD*2 x NC chip_id<3> chip_id<2> chip_id<1>"],
-["P","in<31> in<28> vbg NC x VDD_PA*2 NCd GND*4 GND*5 DVDD*2 x o30 o31"],
-["R","in<29> in<26> vbias_lv NC x VDD*2 NCd GND*4 GND*5 DVDD*2 x o28 o29"],
-["T","in<27> in<24> vref_inDac NC x VDD*2 NCd GND*4 GND*5 DVDD*2 x o26 o27"],
-["U","in<25> in<22> vcasc_paT NC x VDD*2 NCd GND*4 GND*5 DVDD*2 x o24 o25"],
-["V","in<23> in<20> vcasc_paQ NC x VDD_PA*3 VDD*3 GND DVDD*7 x o22 o23"],
-["W","in<21> in<18> vref_sh NC x VDD_PA*3 VDD*3 GND DVDD*7 x o20 o21"],
-["Y","in<19> in<16> vcp_pdetect NC x*8 x*8 o18 o19"],
-["AA","in<17> in<14> vcn_pdetect NC*8 GND NC*6 o9 o16 o17"],
-["AB","in<15> in<12> vref_delay NC*8 GND NC*2 o4 o8 o7 o14 o15"],
-["AC","in<13> in<10> in<8> in<6> in<4> in<2> Vth_delay ib_paT NC*3 GND NC*2 o2 o6 o5 o12 o13"],
-["AD","in<11> in<9> in<7> in<5> in<3> in<1> in<0> reserved holdExt out_dprobe trigExt NOR_T1oc NOR_T2oc NOR_TQoc o0 o1 o3 o10 o11"]];
-const COL={in:"#ffcc99",out:"#00b0f0",gnd:"#ffff00",vdd:"#ff99ff",pa:"#7030a0",dvdd:"#c5e0b4",dig:"#a9d18e",ana:"#ff4dff",nc:"#c9c9c9",ncd:"#6e6e6e"};
-const LAB={in:"in<n>",out:"out1/out2<n>",ana:"Analógicas",dig:"Digitales",vdd:"VDD",pa:"VDD_PA",dvdd:"DVDD",gnd:"GND",nc:"NC"};
-function parse(s){const o=[];s.split(" ").forEach(t=>{let n=1;const m=t.match(/^(.+)\*(\d+)$/);if(m){t=m[1];n=+m[2]}for(let i=0;i<n;i++){if(/^o\d+$/.test(t)){const k=t.slice(1);o.push("out1<"+k+">","out2<"+k+">")}else o.push(t)}});return o}
-function cat(n){if(n==="NC")return"nc";if(n==="NCd")return"ncd";if(/^in</.test(n)||n==="reserved")return"in";if(/^out[12]</.test(n))return"out";if(n==="GND")return"gnd";if(n==="VDD")return"vdd";if(n==="VDD_PA")return"pa";if(n==="DVDD")return"dvdd";if(/^(reset_n|sda|clk_sm_i2c|valevent_|rstn_i2c|scl|rstn_sc|ck_read|rstn_read|errorn_sc|chip_id|NOR_|holdExt|out_dprobe|trigExt)/.test(n))return"dig";return"ana"}
-const g=document.getElementById("g"),cells=[];let marked=new Set(),flt=null;
-try{marked=new Set(JSON.parse(localStorage.getItem("rr2marks")||"[]"))}catch(e){}
-g.appendChild(Object.assign(document.createElement("div"),{className:"h"}));
-for(let c=1;c<=24;c++){g.appendChild(Object.assign(document.createElement("div"),{className:"h",textContent:c}))}
-R.forEach(([r,s])=>{const a=parse(s);
-const l=document.createElement("div");l.className="h rl";l.textContent=r;g.appendChild(l);
-a.forEach((n,i)=>{const d=document.createElement("div");
-if(n==="x"){d.className="e"}else{const k=cat(n),id=r+(i+1);d.className="c"+(i===12?" sep":"");d.style.background=COL[k];d.textContent=n==="NCd"?"NC":n;d.title=id+" · "+(n==="NCd"?"NC":n);d.dataset.id=id;d.dataset.n=(n==="NCd"?"NC":n).toLowerCase();d.dataset.k=k==="ncd"?"nc":k;cells.push(d)}
-g.appendChild(d)})});
-const leg=document.getElementById("leg");
-Object.keys(LAB).forEach(k=>{const b=document.createElement("span");b.className="chip";b.innerHTML='<i style="background:'+COL[k]+'"></i>'+LAB[k];b.onclick=()=>{flt=flt===k?null:k;leg.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));if(flt)b.classList.add("on");upd()};leg.appendChild(b)});
-const q=document.getElementById("q");
-function match(d){const t=q.value.trim().toLowerCase();return(!flt||d.dataset.k===flt)&&(!t||d.dataset.n.includes(t)||d.dataset.id.toLowerCase()===t)}
-function upd(){const act=!!(flt||q.value.trim());let hits=0;
-cells.forEach(d=>{const ok=match(d);if(ok)hits++;d.classList.toggle("dim",act&&!ok);d.classList.toggle("m",marked.has(d.dataset.id))});
-const ids=[...marked];document.getElementById("out").value=ids.map(i=>{const d=cells.find(c=>c.dataset.id===i);return i+" "+(d?d.title.split(" · ")[1]:"")}).join(", ");
-document.getElementById("cnt").innerHTML="<small>"+(act?hits+" coincidencias · ":"")+marked.size+" marcados · "+cells.length+" bolas</small>";
-try{localStorage.setItem("rr2marks",JSON.stringify(ids))}catch(e){}}
-g.onclick=e=>{const d=e.target.closest(".c");if(!d)return;const i=d.dataset.id;marked.has(i)?marked.delete(i):marked.add(i);upd()};
-q.oninput=upd;
-document.getElementById("mk").onclick=()=>{if(!(flt||q.value.trim()))return;cells.forEach(d=>{if(match(d))marked.add(d.dataset.id)});upd()};
-document.getElementById("cl").onclick=()=>{marked.clear();upd()};
-document.getElementById("z").oninput=e=>{const r=document.documentElement.style;r.setProperty("--w",e.target.value+"px");r.setProperty("--f",Math.max(7,e.target.value*.145)+"px")};
-upd();
-</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>Herramientas de hardware</title>
+  <style>
+    :root{color-scheme:light;--ink:#19232e;--muted:#687582;--blue:#2e31c6;--line:#e4e9ee;--paper:#fff;--bg:#f4f6f8}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(900px,calc(100% - 36px));margin:0 auto;padding:68px 0}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+    .mark{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:var(--blue);color:#fff;letter-spacing:0;font-size:16px}
+    h1{margin:27px 0 8px;font-size:clamp(32px,5vw,46px);letter-spacing:-.045em;line-height:1.08}
+    .intro{margin:0 0 30px;color:var(--muted)}
+    .section-label{margin:0 0 12px;color:#7b8791;font-size:11px;font-weight:750;letter-spacing:.11em;text-transform:uppercase}
+    .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}
+    .tool{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:112px;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;box-shadow:0 12px 34px #1c32420c;transition:transform .16s,border-color .16s,box-shadow .16s}
+    .tool:hover{transform:translateY(-2px);border-color:#b6b4ed;box-shadow:0 16px 36px #272c8014}
+    .tool:focus-visible{outline:3px solid #a5a6ef;outline-offset:3px}
+    .tool-title{display:block;font-size:18px;font-weight:720;letter-spacing:-.02em}
+    .tool-desc{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+    .arrow{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#efeffa;color:var(--blue);font-size:20px}
+    footer{margin-top:34px;color:#8b969f;font-size:12px}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><span class="mark">⌁</span> Cuaderno de hardware</div>
+    <h1>Herramientas de hardware</h1>
+    <p class="intro">Accesos a utilidades y referencias de diseño.</p>
+    <p class="section-label">Herramientas</p>
+    <nav class="links" aria-label="Herramientas disponibles">
+      <a class="tool" href="radiorco2_ballpinout.html">
+        <span>
+          <span class="tool-title">Radio RCO₂ · Ball pinout</span>
+          <span class="tool-desc">Abrir la vista de pines del componente.</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+    <footer>Más herramientas se pueden añadir a este índice.</footer>
+  </main>
+</body>
+</html>
